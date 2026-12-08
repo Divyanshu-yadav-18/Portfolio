@@ -591,7 +591,7 @@ function initScrollSpy() {
 
 /* --- Neovim Command Palette (:) --- */
 const VIM_COMMANDS = [
-  { cmd: ":projects", desc: "Jump to production projects (projects.rs)", action: () => scrollToId("projects") },
+  { cmd: ":projects", desc: "Jump to engineering projects (projects.rs)", action: () => scrollToId("projects") },
   { cmd: ":blogs", desc: "Open dedicated architecture blogs buffer (architecture_blogs.md)", action: () => activateBuffer("blogs") },
   { cmd: ":skills", desc: "View categorized tech stack matrix (skills.json)", action: () => scrollToId("skills") },
   { cmd: ":cp", desc: "View Codeforces rating & algorithms info (competitive_programming.cpp)", action: () => scrollToId("competitive") },
@@ -1184,7 +1184,7 @@ function showCheckhealthModal() {
     <div><span style="color: var(--green); font-weight: 700;">● OK</span> <strong>Go Runtime</strong>: go1.24.0 linux/amd64 (Goroutines, atomic CAS, race-detector clean)</div>
     <div><span style="color: var(--green); font-weight: 700;">● OK</span> <strong>Databases</strong>: PostgreSQL 16 (pgvector, ACID transactions, connection pool)</div>
     <div><span style="color: var(--green); font-weight: 700;">● OK</span> <strong>In-Memory Cache</strong>: Redis 7.2 (Lua script token-bucket rate limiters &amp; cluster pub/sub)</div>
-    <div><span style="color: var(--green); font-weight: 700;">● OK</span> <strong>Vector Index</strong>: Custom Go HNSW (sub-millisecond cosine similarity semantic search)</div>
+    <div><span style="color: var(--green); font-weight: 700;">● OK</span> <strong>Vector Index</strong>: Custom Go HNSW (cosine similarity semantic cache + query verification)</div>
     <div><span style="color: var(--green); font-weight: 700;">● OK</span> <strong>Job Scheduling</strong>: DAG dependency graph engine with worker heartbeat failover</div>
     <div><span style="color: var(--green); font-weight: 700;">● OK</span> <strong>Video Transcode</strong>: FFmpeg multi-bitrate HLS adaptive live stream pipelines</div>
     <div><span style="color: var(--green); font-weight: 700;">● OK</span> <strong>Competitive Programming</strong>: Codeforces Specialist (Rating 1588 · Handle: Sh0ckwave · 500+ solved)</div>
@@ -1262,7 +1262,7 @@ function showHelpModal() {
 
   <h3 style="color: var(--orange); margin-top: 1rem; margin-bottom: 0.4rem;">1. BUFFER MANAGEMENT &amp; NAVIGATION</h3>
   <pre style="background: var(--bg-surface); padding: 0.75rem; border-radius: 4px; border: 1px solid var(--border); font-size: 0.78rem; overflow-x: auto;">
-:projects         Jump to production engineering projects (projects.rs)
+:projects         Jump to engineering projects (projects.rs)
 :blogs            Open dedicated architecture blogs reader (architecture_blogs.md)
 :skills           Inspect categorized tech stack (skills.json)
 :cp               View competitive programming rating &amp; CS fundamentals
@@ -1323,7 +1323,7 @@ function showSmileModal() {
     Test what you ship. Ship what you test. And always have coffee ready."
   </blockquote>
   <div style="margin-top: 1rem; color: var(--fg-muted); font-size: 0.8rem;">
-    — Dedicated to high-throughput concurrency & reliable backends
+    — Backend &amp; systems engineering
   </div>
   <div style="color: var(--fg-dim); font-size: 0.75rem; margin-top: 1.5rem;">
     Press &lt;Esc&gt; or type :q to dismiss.

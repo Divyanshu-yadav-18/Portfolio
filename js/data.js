@@ -23,7 +23,7 @@ const PORTFOLIO_DATA = {
     codeforcesRank: "Specialist",
     problemsSolved: "500+",
     bio: "Backend & Systems engineer. I write Go (sometimes it compiles on the first try). I think first, benchmark second, and design distributed systems that don't fall over when downstream services hiccup.",
-    honestBit: "I build real systems — not cloned tutorials or toy wrappers. A custom HNSW vector index from scratch in Go for sub-millisecond semantic caching, a distributed DAG task engine with atomic Lua token-bucket rate limiting and heartbeat worker recovery, and a multi-bitrate HLS adaptive media transcode pipeline with zero-drift synchronization. Scroll, inspect the system topologies, read the code, and judge for yourself."
+    honestBit: "I build real backend systems — not cloned tutorials or toy wrappers. An HNSW vector index from scratch in Go powering a semantic cache with two-phase query verification, a distributed DAG job queue with Redis Lua token-bucket rate limiting and heartbeat worker recovery, and an FFmpeg HLS transcoding pipeline with WebSocket room playback synchronization. Scroll, inspect the architecture diagrams, read the code, and judge for yourself."
   },
 
   skills: [
@@ -103,55 +103,40 @@ const PORTFOLIO_DATA = {
         steps: [
           { text: "Client (SSE)", type: "client" },
           { text: "▶ Go Relay Gateway", type: "highlight-node" },
-          { text: "▶ HNSW Vector Index (Hit: 0ms)", type: "green-node" },
+          { text: "▶ HNSW Semantic Cache", type: "green-node" },
           { text: "▶ Redis Token Bucket Limiter", type: "redis-node" },
           { text: "▶ Circuit Breakers / Fallbacks", type: "aqua-node" },
           { text: "▶ OpenAI / Anthropic / Gemini", type: "provider" }
         ]
       },
       bullets: [
-        "Built a multi-provider LLM gateway in Go with a unified REST API over OpenAI, Anthropic, and Gemini, streaming chunked responses to clients via Server-Sent Events (SSE).",
-        "Implemented a Hierarchical Navigable Small World (HNSW) vector index from scratch in Go to power a semantic cache, serving semantically identical prompts with sub-millisecond latency and cutting upstream provider API token costs.",
+        "Built a multi-provider LLM gateway in Go with a unified REST API over OpenAI, Anthropic, and Gemini, streaming responses to clients via Server-Sent Events (SSE).",
+        "Implemented an HNSW vector index from scratch in Go and used it to build a semantic cache that serves semantically similar prompts without repeat provider calls, reducing latency and API cost.",
         "Found and fixed a cache-correctness bug where near-identical embeddings returned wrong answers; added two-phase lookup (vector gate, then stored-query verification).",
-        "Engineered API-key authentication and per-tenant token-bucket rate limiting via atomic Lua scripts in Redis, persisting token accounting and tenant consumption records in PostgreSQL.",
-        "Architected circuit breakers, exponential backoff retries, and automated provider fallback chains (e.g., Anthropic -> OpenAI -> Gemini) so queries never drop when upstream endpoints experience degraded latency.",
-        "Instrumented complete latency, throughput, cache hit ratios, and token burn with Prometheus metrics and containerized Grafana dashboards running through Docker Compose."
+        "Added API-key authentication and per-tenant token-bucket rate limiting in Redis, with usage and token accounting stored in PostgreSQL.",
+        "Designed retries with backoff, provider fallback chains, and circuit breakers so requests keep flowing when a provider is slow or down.",
+        "Instrumented latency, throughput, and token usage with Prometheus and Grafana dashboards; the full stack runs through Docker Compose."
       ],
       deepDive: `### Architectural Deep-Dive: LLM Relay
 
 #### The Problem
-High-volume applications consuming commercial LLM APIs face three core bottlenecks:
-1. **Unpredictable Latency & Outages**: Single provider outages bring down downstream user features.
-2. **Exponential Costs**: Repeated queries with trivial phrasing variations burn thousands in API tokens.
-3. **No Centralized Rate Governance**: Individual clients exceed provider rate limits without cooperative backpressure.
+Applications calling commercial LLM APIs run into three common issues:
+1. **Provider Outages & Latency Spikes**: Depending on a single upstream provider creates a single point of failure.
+2. **Repeated Prompts**: Identical or near-identical prompts trigger redundant upstream calls and unnecessary token spend.
+3. **Rate Governance**: Clients need per-tenant rate limits and usage tracking before requests hit upstream quotas.
 
-#### The Custom HNSW Vector Cache in Go
-Rather than introducing heavy external vector databases, LLM Relay implements a native Hierarchical Navigable Small World (HNSW) graph in pure Go.
-- **Vector Space**: Embeddings (1536-dim) are stored in layered proximity graphs.
-- **Cosine Similarity Threshold**: When an incoming prompt similarity score exceeds \`0.92\`, the response is immediately streamed from Redis cache memory.
-- **Zero Allocations in Critical Path**: Vector dot-product computations use unrolled loops and memory pools to eliminate Go GC pause pressure.
+#### Two-Phase Semantic Cache in Go
+Instead of running a separate vector database, LLM Relay embeds an in-memory Hierarchical Navigable Small World (HNSW) graph in Go:
+- **Phase 1 (Vector Gate)**: Incoming prompts are embedded and queried against the HNSW index to retrieve the closest candidate above a cosine similarity threshold.
+- **Phase 2 (Query Verification)**: The stored original prompt text is fetched from Redis and verified against the incoming query before returning the cached response — preventing false positives where structurally identical queries differ on an entity (e.g., *"capital of France?"* vs *"capital of Germany?"*).
 
-\`\`\`go
-// Fast cosine similarity with unrolled loops
-func CosineSimilarity(a, b []float32) float32 {
-    var dot, normA, normB float32
-    n := len(a)
-    for i := 0; i < n; i += 4 {
-        dot += a[i]*b[i] + a[i+1]*b[i+1] + a[i+2]*b[i+2] + a[i+3]*b[i+3]
-        normA += a[i]*a[i] + a[i+1]*a[i+1] + a[i+2]*a[i+2] + a[i+3]*a[i+3]
-        normB += b[i]*b[i] + b[i+1]*b[i+1] + b[i+2]*b[i+2] + b[i+3]*b[i+3]
-    }
-    return dot / (float32(math.Sqrt(float64(normA))) * float32(math.Sqrt(float64(normB))))
-}
-\`\`\`
-
-#### Resilient Circuit Breaking & Fallback
-The gateway wraps provider clients in a state machine (Closed, Open, Half-Open). If error rates breach 15% over a 10s rolling window, the circuit trips to \`Open\` and downstream requests are automatically re-routed to the secondary model provider in the chain without client errors.`
+#### Circuit Breaking & Fallback
+Each provider client is wrapped in a circuit breaker (Closed, Open, Half-Open). When an upstream fails or times out, retries with backoff and fallback chains route requests to healthy providers.`
     },
     {
       id: "distributed-job-queue",
       title: "Distributed Job Queue",
-      subtitle: "Fault-tolerant DAG execution engine with heartbeat worker reassignment in Go & Redis",
+      subtitle: "DAG task execution engine with heartbeat worker recovery in Go & Redis",
       github: "https://github.com/Divyanshu-yadav-18/Job-Quese",
       tags: ["Go", "Redis", "Lua", "Docker", "DAG", "Concurrency", "Distributed Systems"],
       diagram: {
@@ -166,19 +151,19 @@ The gateway wraps provider clients in a state machine (Closed, Open, Half-Open).
         ]
       },
       bullets: [
-        "Built a distributed job queue in Go featuring a clean REST API for transactional job submission and real-time status tracking, utilizing Redis for persistent state and pub/sub signaling.",
-        "Implemented an elastic worker pool with heartbeat-based liveness verification: if a worker node crashes mid-execution, orphan detection immediately reclaims and reassigns in-flight tasks to healthy workers.",
-        "Engineered a Directed Acyclic Graph (DAG) dependency resolver that holds dependent child tasks until all prerequisite parents succeed, cleanly propagating cascading cancellation upon upstream failure.",
-        "Designed atomic Lua scripts executing in Redis to enforce per-job-type rate limits via sliding token buckets, paired with exponential backoff retries and an isolated Dead-Letter Queue (DLQ).",
-        "Packaged services with multi-stage scratch Docker builds and managed orchestration through Docker Compose."
+        "Built a distributed job queue in Go with a REST API for job submission and live status tracking, using Redis for persistent state.",
+        "Implemented a worker pool with heartbeat-based health checks that detects crashed workers and automatically reassigns their in-flight tasks.",
+        "Built a DAG dependency engine that holds dependent jobs until prerequisites complete and propagates failures downstream.",
+        "Added per-job-type rate limiting using token buckets in atomic Lua scripts, plus exponential-backoff retries and a dead-letter queue for jobs that exhaust them.",
+        "Containerized services with multi-stage Docker builds and Docker Compose."
       ],
       deepDive: `### Architectural Deep-Dive: Distributed Job Queue
 
 #### DAG Dependency Resolution
-A user can dispatch a pipeline where Task C requires both Task A (video transcode) and Task B (audio normalize).
-1. The coordinator parses the task graph into an adjacency list and in-degree counter.
-2. Tasks with \`in_degree == 0\` are immediately pushed to Redis ready queues.
-3. When a worker completes a task, it fires an atomic Redis command that decrements in-degrees of child tasks. Once an in-degree reaches 0, the child job is enqueued.
+A workflow can express dependencies where Task C waits for both Task A and Task B:
+1. The coordinator tracks unmet prerequisites per job in Redis.
+2. Tasks with \`unmet_dependencies == 0\` are pushed directly to the ready queue.
+3. When a worker completes a parent task, an atomic Lua script decrements child dependency counters and enqueues any child whose count reaches zero — or propagates cancellation if an upstream task fails.
 
 \`\`\`lua
 -- Atomic Lua script for job completion and child unlocking
@@ -195,12 +180,12 @@ return "OK"
 \`\`\`
 
 #### Heartbeat Lease & Orphan Recovery
-Workers maintain a 5-second TTL lease in Redis using \`SET worker:{id}:heartbeat 1 EX 5\`. A supervisor goroutine polls for unacknowledged in-flight jobs. If a lease expires, the job state is rolled back to \`PENDING\` and re-enqueued, guaranteeing at-least-once execution semantics.`
+Workers periodically renew a TTL lease key in Redis while processing a job. A background reaper checks for in-flight jobs whose worker lease has expired and re-enqueues them so crashed workers do not strand tasks.`
     },
     {
       id: "stream-sync",
       title: "StreamSync (Real-Time Video Synchronization)",
-      subtitle: "Multi-bitrate HLS media transcoder & drift-free WebSocket sync room server",
+      subtitle: "Multi-bitrate HLS media transcoder & WebSocket playback sync server",
       github: "https://github.com/Divyanshu-yadav-18/StreamSync",
       tags: ["TypeScript", "Node.js", "Socket.io", "FFmpeg", "Docker", "Nginx", "HLS", "WebSockets"],
       diagram: {
@@ -209,25 +194,23 @@ Workers maintain a 5-second TTL lease in Redis using \`SET worker:{id}:heartbeat
           { text: "Video Upload", type: "client" },
           { text: "▶ FFmpeg Transcoding Engine", type: "highlight-node" },
           { text: "▶ Multi-Bitrate HLS Chunks", type: "green-node" },
-          { text: "▶ Nginx Reverse Proxy / CDN", type: "aqua-node" },
+          { text: "▶ Nginx Reverse Proxy", type: "aqua-node" },
           { text: "▶ Socket.IO Sync Room Clock", type: "redis-node" },
-          { text: "▶ Sub-50ms Synchronized Clients", type: "client" }
+          { text: "▶ Synchronized Clients", type: "client" }
         ]
       },
       bullets: [
-        "Built a high-performance Socket.IO synchronization server that keeps video playback synchronized across all room participants with sub-50ms drift tolerance.",
-        "Created an automated FFmpeg media pipeline that ingests uploaded video files and transcodes them into multi-bitrate HLS streams (1080p, 720p, 360p) with adaptive bitrate master manifests.",
-        "Resolved subtle concurrency race conditions between late-joining clients, chunk network latency, and playback buffering by introducing client-side clock skew correction and playback position interpolation.",
-        "Deployed the service with Docker Compose behind an Nginx reverse proxy configured for low-latency HLS segment caching and persistent WebSocket connection upgrades."
+        "Built a Socket.IO server that keeps video playback synchronized across all clients in a room.",
+        "Created an FFmpeg pipeline that transcodes uploaded media into multi-bitrate HLS for adaptive streaming.",
+        "Fixed race conditions between late-joining clients and chunk buffering so new joiners sync to the current playback position.",
+        "Deployed with Docker Compose behind Nginx, which serves HLS segments and proxies WebSocket traffic."
       ],
       deepDive: `### Architectural Deep-Dive: StreamSync
 
 #### The Late-Joiner Race Condition
-When a new client enters a watch party room where the host is 43 minutes into a movie:
-1. Simply receiving the timestamp \`T = 43:12\` causes buffering lag: by the time the video element fetches and buffers the HLS segment, the room has progressed to \`43:15\`.
-2. StreamSync computes a delta:
-   \`CurrentRoomTime = HostTimestamp + (Now() - HostEmitTimestamp) + NetworkRTT/2\`
-3. The client buffers the upcoming segment in advance, enters an instant muted catch-up burst if drift is > 200ms, and locks precisely into frame alignment.`
+When a new client enters an active watch room:
+1. Simply seeking to the host's last emitted timestamp causes drift while the player fetches and buffers the HLS segment.
+2. StreamSync accounts for elapsed time since the host update and network delay so the joining client buffers and seeks to the current playback position once ready.`
     }
   ],
 
