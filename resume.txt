@@ -1,76 +1,84 @@
 ================================================================================
  DIVYANSHU YADAV
- Backend & Systems Engineer | Go, Distributed Systems, Low-Level Concurrency
+ Backend & Systems Engineer
 ================================================================================
- Contact:  divyanshu13521984@gmail.com
- Location: Bhubaneswar, India
- GitHub:   https://github.com/Divyanshu-yadav-18
- LinkedIn: https://linkedin.com/in/divyanshu-yadav
- Portfolio:https://divyanshu-yadav.vercel.app
- Handles:  Codeforces: Sh0ckwave (Specialist, Peak Rating: 1584, 500+ Solved)
+ Email:      divyanshu13521984@gmail.com
+ Phone:      +91 9315097107
+ GitHub:     https://github.com/Divyanshu-yadav-18
+ LinkedIn:   https://linkedin.com/in/divyanshu-yadav
+ Portfolio:  https://divyanshu-yadav.vercel.app
+ Codeforces: https://codeforces.com/profile/Sh0ckwave (Specialist, Max: 1588)
 ================================================================================
 
 [ EDUCATION ]
- International Institute of Information Technology (IIIT), Bhubaneswar
- B.Tech in Computer Science and Engineering (2023 - 2027)
- CGPA: 7.9 / 10.0
+ International Institute of Information Technology, Bhubaneswar (India)
+ B.Tech in Computer Science and Engineering (2023 - 2027 Expected)
+ CGPA: 7.9 / 10 | Class XII (CBSE): 94.6% | Class X (CBSE): 89.2%
 
 --------------------------------------------------------------------------------
-[ TECHNICAL EXPERTISE ]
- Languages:     Go (Golang), C, C++, TypeScript, JavaScript, SQL, Bash
- Backend & Net: Go (Chi), Node.js, Express.js, WebRTC, Socket.io, REST, SSE, gRPC
- Databases:     PostgreSQL, Redis, MySQL, MongoDB, SQLite
- Systems/Infra: Docker, Nginx, Linux Internals, FFmpeg, Prometheus, Grafana, Git
- Core CS:       Distributed Systems, Custom HNSW Vector Indexing, DAG Schedulers,
-                Token-Bucket Rate Limiters, Low-Latency Networking, Concurrency
+[ TECHNICAL SKILLS ]
+ Languages:            C, C++, Go, JavaScript, TypeScript, SQL, Bash
+ Backend:              Go (Chi), Node.js, Express.js, Next.js, REST APIs,
+                       WebSockets (Socket.io), WebRTC
+ Databases & Caching:  PostgreSQL, MySQL, Redis, MongoDB, SQLite
+ Tools & Infra:        Linux, Docker, Nginx, Git, FFmpeg, Prometheus, Grafana,
+                       OpenAI APIs
+ CS Fundamentals:      Data Structures & Algorithms, OOP, Operating Systems,
+                       DBMS, Computer Networks, System Design (LLD/HLD),
+                       Concurrency
 
 --------------------------------------------------------------------------------
-[ FEATURED PRODUCTION SYSTEMS ]
+[ PROJECTS ]
 
-1. LLM Relay - High-Performance AI Gateway & Semantic Vector Cache
-   Go, Chi, Redis, PostgreSQL, Docker, Grafana, Prometheus, Custom HNSW
+1. LLM Relay (High-Performance AI Gateway)
+   Go, Redis, PostgreSQL, Docker, Grafana
    Source: https://github.com/Divyanshu-yadav-18/llm_relay
-   - Engineered a unified multi-provider LLM reverse proxy in Go with SSE chunked
-     streaming across OpenAI, Anthropic, and Gemini APIs.
-   - Built a custom Hierarchical Navigable Small World (HNSW) vector index from
-     scratch in pure Go for sub-millisecond semantic prompt caching (cosine >= 0.92),
-     eliminating redundant upstream API billing and latency.
-   - Implemented distributed per-tenant token-bucket rate limiting using atomic Lua
-     scripts in Redis, backed by PostgreSQL for transactional accounting.
-   - Architected three-state circuit breakers (Closed/Open/Half-Open) with automated
-     provider fallback chains to eliminate single points of failure.
-   - Exported Prometheus metrics (P50/P90/P99 latency, cache hit ratios, token burn)
-     with automated Grafana dashboard visualization.
+   - Built a multi-provider LLM gateway in Go with a unified REST API over
+     OpenAI, Anthropic, and Gemini, streaming responses to clients via SSE.
+   - Implemented an HNSW vector index from scratch in Go and used it to build a
+     semantic cache that serves semantically similar prompts without repeat
+     provider calls, reducing latency and API cost.
+   - Found and fixed a cache-correctness bug where near-identical embeddings
+     returned wrong answers; added two-phase lookup (vector gate, then
+     stored-query verification). Written up on my blog.
+   - Added API-key authentication and per-tenant token-bucket rate limiting in
+     Redis, with usage and token accounting stored in PostgreSQL.
+   - Designed retries with backoff, provider fallback chains, and circuit
+     breakers so requests keep flowing when a provider is slow or down.
+   - Instrumented latency, throughput, and token usage with Prometheus and
+     Grafana dashboards; the full stack runs through Docker Compose.
 
-2. Distributed Job Queue - Fault-Tolerant DAG Task Execution Engine
-   Go, PostgreSQL, Redis, Docker, Microservices, Worker Pools
-   Source: https://github.com/Divyanshu-yadav-18/distributed_job_queue
-   - Architected a distributed job orchestration engine with directed acyclic graph
-     (DAG) dependency resolution and topological task scheduling.
-   - Designed atomic Redis state machines with Lua-scripted compare-and-swap (CAS)
-     semantics, guaranteeing at-least-once delivery without duplicate processing.
-   - Implemented dynamic worker heartbeat daemon with automatic orphan job detection
-     and stale lock reclamation via Redis lease expiry.
-   - Engineered exponential backoff retry policies with configurable dead-letter
-     queues (DLQ) and structured JSON failure diagnostics.
+2. Distributed Job Queue
+   Go, Redis, Docker
+   Source: https://github.com/Divyanshu-yadav-18/Job-Quese
+   - Built a distributed job queue in Go with a REST API for job submission and
+     live status tracking, using Redis for persistent state.
+   - Implemented a worker pool with heartbeat-based health checks that detects
+     crashed workers and automatically reassigns their in-flight tasks.
+   - Built a DAG dependency engine that holds dependent jobs until
+     prerequisites complete and propagates failures downstream.
+   - Added per-job-type rate limiting using token buckets in atomic Lua scripts,
+     plus exponential-backoff retries and a dead-letter queue for jobs that
+     exhaust them.
+   - Containerized services with multi-stage Docker builds and Docker Compose.
 
-3. StreamSync - Real-Time Multi-Bitrate Video Room & State Synchronization
-   TypeScript, WebRTC, Socket.io, Node.js, FFmpeg, HLS, Nginx
-   Source: https://github.com/Divyanshu-yadav-18/stream_sync
-   - Built a synchronized video watch room platform streaming adaptive multi-bitrate
-     HLS feeds (1080p, 720p, 480p) transcoded on-the-fly via FFmpeg pipelines.
-   - Implemented clock-drift compensation algorithm over WebSockets, keeping video
-     playback timestamps synchronized within <25ms across distributed clients.
-   - Engineered WebRTC mesh data channels for peer-to-peer room communication with
-     graceful fallback to central WebSocket relay during NAT traversal failures.
+3. StreamSync (Real-Time Video Synchronization)
+   TypeScript, Node.js, Socket.io, FFmpeg, Docker, Nginx
+   Source: https://github.com/Divyanshu-yadav-18/StreamSync
+   - Built a Socket.IO server that keeps video playback synchronized across
+     all clients in a room.
+   - Created an FFmpeg pipeline that transcodes uploaded media into
+     multi-bitrate HLS for adaptive streaming.
+   - Fixed race conditions between late-joining clients and chunk buffering so
+     new joiners sync to the current playback position.
+   - Deployed with Docker Compose behind Nginx, which serves HLS segments and
+     proxies WebSocket traffic.
 
 --------------------------------------------------------------------------------
-[ COMPETITIVE PROGRAMMING & HONORS ]
- - Codeforces Specialist (Handle: Sh0ckwave) - Peak Rating: 1584
- - Solved 500+ complex algorithmic and data structure problems across Codeforces,
+[ COMPETITIVE PROGRAMMING & ACHIEVEMENTS ]
+ - Codeforces Specialist (Max Rating: 1588 — Handle: Sh0ckwave)
+ - Solved 500+ algorithmic and data structure problems across Codeforces,
    CSES Problem Set, and AtCoder.
- - Deep algorithmic foundations in Graph Theory, Segment Trees, Dynamic Programming,
-   and Disjoint Set Union (DSU).
 
 ================================================================================
  Portfolio: https://divyanshu-yadav.vercel.app

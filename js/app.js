@@ -1187,7 +1187,7 @@ function showCheckhealthModal() {
     <div><span style="color: var(--green); font-weight: 700;">● OK</span> <strong>Vector Index</strong>: Custom Go HNSW (sub-millisecond cosine similarity semantic search)</div>
     <div><span style="color: var(--green); font-weight: 700;">● OK</span> <strong>Job Scheduling</strong>: DAG dependency graph engine with worker heartbeat failover</div>
     <div><span style="color: var(--green); font-weight: 700;">● OK</span> <strong>Video Transcode</strong>: FFmpeg multi-bitrate HLS adaptive live stream pipelines</div>
-    <div><span style="color: var(--green); font-weight: 700;">● OK</span> <strong>Competitive Programming</strong>: Codeforces Specialist (Rating 1584 · Handle: Sh0ckwave · 500+ solved)</div>
+    <div><span style="color: var(--green); font-weight: 700;">● OK</span> <strong>Competitive Programming</strong>: Codeforces Specialist (Rating 1588 · Handle: Sh0ckwave · 500+ solved)</div>
     <div><span style="color: var(--green); font-weight: 700;">● OK</span> <strong>Education</strong>: IIIT Bhubaneswar (B.Tech CSE '27 · CGPA 7.9/10)</div>
     <div><span style="color: var(--green); font-weight: 700;">● OK</span> <strong>Profile</strong>: Divyanshu Yadav (Backend & Systems Engineer)</div>
     <div><span style="color: var(--green); font-weight: 700;">● OK</span> <strong>Status</strong>: Available for backend & systems engineering roles</div>
@@ -1789,7 +1789,7 @@ const HARPOON_MARKS = [
   { num: 2, name: "projects.rs", desc: "LLM Relay, Job Queue, StreamSync", buffer: "projects" },
   { num: 3, name: "architecture_blogs.md", desc: "Technical Articles & Deep-Dives", buffer: "blogs" },
   { num: 4, name: "skills.json", desc: "Go, Concurrency, Linux & Datastores", buffer: "skills" },
-  { num: 5, name: "competitive_programming.cpp", desc: "Codeforces Specialist 1584", buffer: "competitive_programming.cpp" },
+  { num: 5, name: "competitive_programming.cpp", desc: "Codeforces Specialist 1588", buffer: "competitive_programming.cpp" },
   { num: 6, name: "resume.txt", desc: "ASCII Plain-Text Terminal Resume", isResume: true },
 ];
 

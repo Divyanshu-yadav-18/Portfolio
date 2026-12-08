@@ -14,11 +14,12 @@ const PORTFOLIO_DATA = {
     location: "Bhubaneswar, India",
     status: "Available for Systems & Backend Roles / Internships",
     email: "divyanshu13521984@gmail.com",
+    phone: "+91 9315097107",
     github: "https://github.com/Divyanshu-yadav-18",
     githubUser: "Divyanshu-yadav-18",
     linkedin: "https://linkedin.com/in/divyanshu-yadav",
     codeforces: "https://codeforces.com/profile/Sh0ckwave",
-    codeforcesRating: 1584,
+    codeforcesRating: 1588,
     codeforcesRank: "Specialist",
     problemsSolved: "500+",
     bio: "Backend & Systems engineer. I write Go (sometimes it compiles on the first try). I think first, benchmark second, and design distributed systems that don't fall over when downstream services hiccup.",
@@ -82,7 +83,7 @@ const PORTFOLIO_DATA = {
       category: "CS & Competitive",
       count: "04",
       items: [
-        { name: "Codeforces Specialist (1584)", icon: "🏆", note: "Top competitive problem solver" },
+        { name: "Codeforces Specialist (1588)", icon: "🏆", note: "Top competitive problem solver" },
         { name: "500+ Algorithmic Problems", icon: "🧩", note: "Codeforces, CSES, AtCoder" },
         { name: "Concurrency & Mutexes", icon: "🔒", note: "Goroutines, channels, race detector" },
         { name: "System Design (LLD/HLD)", icon: "📐", note: "Fault tolerance, rate limiters, DAGs" }
@@ -111,6 +112,7 @@ const PORTFOLIO_DATA = {
       bullets: [
         "Built a multi-provider LLM gateway in Go with a unified REST API over OpenAI, Anthropic, and Gemini, streaming chunked responses to clients via Server-Sent Events (SSE).",
         "Implemented a Hierarchical Navigable Small World (HNSW) vector index from scratch in Go to power a semantic cache, serving semantically identical prompts with sub-millisecond latency and cutting upstream provider API token costs.",
+        "Found and fixed a cache-correctness bug where near-identical embeddings returned wrong answers; added two-phase lookup (vector gate, then stored-query verification).",
         "Engineered API-key authentication and per-tenant token-bucket rate limiting via atomic Lua scripts in Redis, persisting token accounting and tenant consumption records in PostgreSQL.",
         "Architected circuit breakers, exponential backoff retries, and automated provider fallback chains (e.g., Anthropic -> OpenAI -> Gemini) so queries never drop when upstream endpoints experience degraded latency.",
         "Instrumented complete latency, throughput, cache hit ratios, and token burn with Prometheus metrics and containerized Grafana dashboards running through Docker Compose."
@@ -200,7 +202,7 @@ Workers maintain a 5-second TTL lease in Redis using \`SET worker:{id}:heartbeat
       title: "StreamSync (Real-Time Video Synchronization)",
       subtitle: "Multi-bitrate HLS media transcoder & drift-free WebSocket sync room server",
       github: "https://github.com/Divyanshu-yadav-18/StreamSync",
-      tags: ["TypeScript", "Socket.io", "FFmpeg", "Docker", "Nginx", "HLS", "WebSockets"],
+      tags: ["TypeScript", "Node.js", "Socket.io", "FFmpeg", "Docker", "Nginx", "HLS", "WebSockets"],
       diagram: {
         title: "TRANSCODING PIPELINE & MULTI-CLIENT CLOCK SYNC",
         steps: [
