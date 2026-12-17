@@ -1297,7 +1297,7 @@ i / v / Esc       Switch into INSERT / VISUAL / NORMAL mode
 :matrix, :hack    Activate full-screen falling digital terminal matrix
 :zen              Toggle distraction-free Zen mode
 :theme &lt;name&gt;     Switch themes (gruvbox-dark, gruvbox-light, neovim)
-:email            Copy contact email (divyanshu13521984@gmail.com)
+:email            Copy contact email (divyanshuyadav.software@gmail.com)
 :w, :q, :q!       Vim buffer management simulation
   </pre>
   <div style="color: var(--fg-dim); font-size: 0.75rem; margin-top: 1rem;">

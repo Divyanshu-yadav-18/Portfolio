@@ -13,7 +13,7 @@ const PORTFOLIO_DATA = {
     gradYear: "2023 – 2027 (Expected)",
     location: "Bhubaneswar, India",
     status: "Available for Systems & Backend Roles / Internships",
-    email: "divyanshu13521984@gmail.com",
+    email: "divyanshuyadav.software@gmail.com",
     phone: "+91 9315097107",
     github: "https://github.com/Divyanshu-yadav-18",
     githubUser: "Divyanshu-yadav-18",

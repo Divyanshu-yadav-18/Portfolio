@@ -112,4 +112,4 @@ porfolio/
 - **Competitive Programming**: Codeforces Specialist (Max Rating: 1584, Handle: [Sh0ckwave](https://codeforces.com/profile/Sh0ckwave))
 - **GitHub**: [@Divyanshu-yadav-18](https://github.com/Divyanshu-yadav-18)
 - **LinkedIn**: [divyanshu-yadav](https://linkedin.com/in/divyanshu-yadav)
-- **Email**: divyanshu13521984@gmail.com
+- **Email**: divyanshuyadav.software@gmail.com
